@@ -1,0 +1,36 @@
+/* Import order matters: tailwindcss must come before @heroui/styles. */
+@import 'tailwindcss';
+@import '@heroui/styles';
+
+/*
+ * Chart palette. Declared as CSS variables so Recharts (which takes plain SVG
+ * paint strings) stays in step with the active HeroUI theme — SVG attributes
+ * accept var() directly.
+ */
+:root {
+  --chart-1: oklch(0.62 0.19 259);
+  --chart-2: oklch(0.68 0.16 163);
+  --chart-3: oklch(0.75 0.16 85);
+  --chart-4: oklch(0.64 0.21 17);
+  --chart-5: oklch(0.62 0.2 313);
+  --chart-6: oklch(0.7 0.13 216);
+  --chart-grid: oklch(0.55 0.02 260 / 0.22);
+  --chart-axis: oklch(0.48 0.02 260);
+}
+
+.dark,
+[data-theme='dark'] {
+  --chart-1: oklch(0.7 0.16 259);
+  --chart-2: oklch(0.76 0.14 163);
+  --chart-3: oklch(0.81 0.14 85);
+  --chart-4: oklch(0.71 0.18 17);
+  --chart-5: oklch(0.71 0.17 313);
+  --chart-6: oklch(0.77 0.11 216);
+  --chart-grid: oklch(0.75 0.02 260 / 0.16);
+  --chart-axis: oklch(0.72 0.02 260);
+}
+
+/* Tabular figures keep money columns aligned across rows. */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}

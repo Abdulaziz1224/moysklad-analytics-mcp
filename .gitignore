@@ -1,0 +1,12 @@
+# Secrets — .env locally, .env.production both locally (deploy/) and on the
+# host. Only .env.example is meant to be tracked.
+.env
+.env.production
+.env.*.local
+node_modules/
+dist/
+.cache/
+*.log
+
+# build artifacts
+tsconfig.tsbuildinfo

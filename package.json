@@ -1,0 +1,15 @@
+{
+  "name": "moysklad-stats",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "setup": "pnpm --dir server install && pnpm --dir web install",
+    "dev": "concurrently -n api,web -c blue,magenta \"pnpm --dir server dev\" \"pnpm --dir web dev\"",
+    "probe": "pnpm --dir server probe",
+    "build": "pnpm --dir server build && pnpm --dir web build",
+    "typecheck": "pnpm --dir server typecheck && pnpm --dir web typecheck"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

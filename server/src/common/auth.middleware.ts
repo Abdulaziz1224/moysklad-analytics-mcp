@@ -119,7 +119,8 @@ export function createMcpAuth(
   } = {},
 ) {
   return (req: Req, res: Res, next: () => void): void => {
-    if (req.path !== MCP_PATH) return next();
+    // Express also routes /api/mcp/ and /API/MCP here, so compare the path the way it does.
+    if (req.path.toLowerCase().replace(/\/+$/, '') !== MCP_PATH) return next();
 
     const header = req.headers.authorization;
     const value = Array.isArray(header) ? header[0] : header;
